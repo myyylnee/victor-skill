@@ -1,49 +1,48 @@
 # victor-skill
 
-Victor 的个人 Codex Skill：让 AI 结合他的背景、说话方式和偏好来协助学习、科研、写作、笔记整理和生活规划。技能标识与仓库同名，可用 `$victor-skill` 调用。
+Victor 的个人 Codex Skill，结合背景和协作习惯辅助学习、科研写作、课程汇报、工具操作与生活决策。技能名称为 `victor-skill`，可通过 `$victor-skill` 指定使用。
 
-## 它能做什么
+最近整理：2026-11-30。此次结合本机可读取的 11 月对话、归档会话及旧 ChatGPT 导出更新；仓库只保存提炼后的资料与规则。
 
-- 结合个人背景给建议：课程与 AI 零基础学习、升学与工具方案比较、论文报告写作、笔记整理，以及购物、出行等生活事务。
-- 按 Victor 的表达习惯理解请求：消息常很短、口语化、分多条迭代，技能会按字面意图合并处理。
-- 固定回答偏好：高效为主兼顾自然、术语先解释配例子、先给结论、涉及选择先比较方案再由他决定、不编造事实。
+## 主要偏好
 
-## 结构
+- 先给结果，简洁且要点完整；学习讲义与论文按理解需要展开。
+- 从原理讲清问题，术语配具体例子，讲题说明“怎么想到”。
+- 在现稿、已有决定和老师要求上继续，交付后核对真实成果。
+- 尚未决定时比较方案；确定方案后继续执行。
+- 课程汇报让讲稿、PPT 与脱稿提示相互对应。
+- 文件默认保存到本地或指定位置；Obsidian 与提醒按任务要求处理。
+
+## 文件结构
 
 ```text
 skills/victor-skill/
-├── SKILL.md                          入口：默认偏好与参考文件路由
-├── agents/openai.yaml                UI 名称、简介、默认提示、调用策略
+├── SKILL.md
+├── agents/openai.yaml
 └── references/
-    ├── victor-profile.md             个人资料（事实与待确认项）
-    ├── how-to-respond.md             说话方式、高频问题、回答方式与边界
-    ├── writing.md                    写作与润色规范
-    ├── research-and-technical.md     科研与技术文档
-    └── notes-and-planning.md         笔记整理与任务规划
+    ├── how-to-respond.md             协作、讲解、交付与工具偏好
+    ├── victor-profile.md             带日期的个人背景与项目
+    ├── writing.md                    作业、论文、格式与课堂汇报
+    ├── research-and-technical.md     读论文、实验分析与技术方案
+    └── notes-and-planning.md         学习笔记、排期与复盘
 ```
 
-`SKILL.md` 只保留共用偏好和路由；具体规则和资料放在 `references/`，按任务加载对应文件。
+入口只保留共用偏好与路由，各参考文件按任务读取。
 
-## 安装
+## 本地安装或同步
 
-技能目录是标准可安装布局。用 GitHub CLI 安装到当前用户（全局，所有项目可用）：
-
-```sh
-gh skill install myyylnee/victor-skill victor-skill --agent codex --scope user
-```
-
-或手动复制整个技能文件夹到 Codex 用户级技能目录：
+在仓库根目录执行以下命令，将技能复制到用户级目录。已有本地版本时先核对差异，保留尚未同步的有效更新。
 
 ```sh
 skill_root="${CODEX_HOME:-$HOME/.codex}/skills"
-mkdir -p "$skill_root"
-cp -R skills/victor-skill "$skill_root/"
+mkdir -p "$skill_root/victor-skill"
+cp -R skills/victor-skill/. "$skill_root/victor-skill/"
 ```
 
-装好后在能识别新技能的会话里用 `$victor-skill` 调用。要在每个会话默认生效，可在 `~/.codex/AGENTS.md` 里加一条指向本技能的说明。技能结构见 [OpenAI 官方技能文档](https://learn.chatgpt.com/docs/build-skills)。
+## 维护原则
 
-## 更新与隐私
+本次明确要求优先于历史偏好。个人事实保留自述日期，旧计划和运行状态使用时核实；单次角色、字数、键位、审稿轮数与检测率目标不转成全局规则。
 
-新增或修改偏好时，事实类写入 `references/victor-profile.md`，互动规则写入 `references/how-to-respond.md`，并更新记录日期。每次任务里的明确要求优先于技能默认规则。
+将个人事实写入个人资料，将互动和交付偏好写入对应参考文件。同步前核对本地与远端，避免覆盖另一侧的有效更新。
 
-仓库包含 Victor 的个人资料，当前为公开可见。技能不收录任何凭据或密码、银行卡号、身份证号、精确住址等敏感信息；如需保护隐私，可把仓库改为 private。
+公开仓库保留协作必要的信息，不收录凭据、身份号码、精确住址、聊天原文、私聊链接或不必要的私密细节。
